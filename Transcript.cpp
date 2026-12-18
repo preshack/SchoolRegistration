@@ -7,18 +7,18 @@
 #include <iomanip>
 using namespace std;
 
-// No courses have been added yet.
+/* No courses have been added yet. */
 Transcript::Transcript()
 {
     count = 0;
 }
 
-// The arrays are part of the object and need no delete.
+/* The arrays are part of the object and need no delete. */
 Transcript::~Transcript()
 {
 }
 
-// Search only the occupied positions.
+/* Search only the occupied positions. */
 int Transcript::findCourse(const string& code) const
 {
     for (int i = 0; i < count; i++)
@@ -29,7 +29,7 @@ int Transcript::findCourse(const string& code) const
     return -1;
 }
 
-// An F earns zero points but still counts toward graded credits.
+/* An F earns zero points but still counts toward graded credits. */
 int Transcript::gradePoints(char grade) const
 {
     switch (grade)
@@ -43,7 +43,7 @@ int Transcript::gradePoints(char grade) const
     }
 }
 
-// Check space, credits and duplicate codes before adding an entry.
+/* Check space, credits and duplicate codes before adding an entry. */
 bool Transcript::addCourse(const string& code, int courseCredits)
 {
     if (count == MAX_COURSES || courseCredits < 1 || courseCredits > 6)
@@ -58,7 +58,7 @@ bool Transcript::addCourse(const string& code, int courseCredits)
     return true;
 }
 
-// Shift all three arrays together so each grade stays with its course.
+/* Shift all three arrays together so each grade stays with its course. */
 bool Transcript::dropCourse(const string& code)
 {
     int position = findCourse(code);
@@ -75,7 +75,7 @@ bool Transcript::dropCourse(const string& code)
     return true;
 }
 
-// Replace the grade in place so a correction never adds extra credits.
+/* Replace the grade in place so a correction never adds extra credits. */
 bool Transcript::setGrade(const string& code, char grade)
 {
     int position = findCourse(code);
@@ -86,7 +86,7 @@ bool Transcript::setGrade(const string& code, char grade)
     return true;
 }
 
-// Distinguish a missing course from a course awaiting a grade.
+/* Distinguish a missing course from a course awaiting a grade. */
 char Transcript::getGrade(const string& code) const
 {
     int position = findCourse(code);
@@ -95,7 +95,7 @@ char Transcript::getGrade(const string& code) const
     return grades[position];
 }
 
-// Divide total quality points by the number of graded credits.
+/* Divide total quality points by the number of graded credits. */
 double Transcript::getGPA() const
 {
     double totalPoints = 0.0;
@@ -114,7 +114,7 @@ double Transcript::getGPA() const
     return totalPoints / gradedCredits;
 }
 
-// Show N/A until a grade is recorded, even if the student has courses.
+/* Show N/A until a grade is recorded, even if the student has courses. */
 void Transcript::display() const
 {
     bool hasGrade = false;

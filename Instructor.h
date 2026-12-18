@@ -13,19 +13,19 @@ private:
     std::string department;
 
 public:
-    // Create an instructor with a name and department.
+    /* Create an instructor with a name and department. */
     Instructor(const std::string& newName, const std::string& newDepartment);
 
-    // Clean up the instructor record.
+    /* Clean up the instructor record. */
     ~Instructor() override;
 
-    // Read the current department.
+    /* Read the current department. */
     std::string getDepartment() const;
 
-    // Reject a blank department.
+    /* Reject a blank department. */
     void setDepartment(const std::string& newDepartment);
 
-    // Show the instructor's name, ID and department.
+    /* Show the instructor's name, ID and department. */
     void display() const override;
 };
 

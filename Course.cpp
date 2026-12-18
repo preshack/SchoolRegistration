@@ -6,7 +6,7 @@
 #include <iostream>
 using namespace std;
 
-// Start with one seat in memory and grow as students enroll.
+/* Start with one seat in memory and grow as students enroll. */
 Course::Course(const string& courseCode, const string& courseTitle,
                int courseCredits, int seatLimit, Instructor& teacher)
 {
@@ -28,19 +28,19 @@ Course::Course(const string& courseCode, const string& courseTitle,
     roster = new Student*[allocated];
 }
 
-// The application owns the students and instructor.
+/* The application owns the students and instructor. */
 Course::~Course()
 {
     delete[] roster;
 }
 
-// Provide the code used to look up this section.
+/* Provide the code used to look up this section. */
 string Course::getCode() const
 {
     return code;
 }
 
-// Search only the occupied seats.
+/* Search only the occupied seats. */
 int Course::findStudent(int id) const
 {
     for (int i = 0; i < count; i++)
@@ -53,7 +53,7 @@ int Course::findStudent(int id) const
     return -1;
 }
 
-// Copy the pointers to a larger array and release the old one.
+/* Copy the pointers to a larger array and release the old one. */
 void Course::grow()
 {
     int newSize = allocated * 2;
@@ -72,7 +72,7 @@ void Course::grow()
     allocated = newSize;
 }
 
-// Print the course, instructor and seat count.
+/* Print the course, instructor and seat count. */
 void Course::display() const
 {
     cout << code << " - " << title << " | Credits: " << credits
@@ -80,7 +80,7 @@ void Course::display() const
          << " | Enrolled: " << count << "/" << capacity << endl;
 }
 
-// Read grades directly from transcripts so each grade is stored once.
+/* Read grades directly from transcripts so each grade is stored once. */
 void Course::printRoster() const
 {
     display();
@@ -98,7 +98,7 @@ void Course::printRoster() const
     }
 }
 
-// Check the seat limit and transcript before adding a student.
+/* Check the seat limit and transcript before adding a student. */
 bool Course::enroll(Student& student)
 {
     if (findStudent(student.getID()) != -1)
@@ -125,7 +125,7 @@ bool Course::enroll(Student& student)
     return true;
 }
 
-// Shift the remaining seats left after a successful transcript change.
+/* Shift the remaining seats left after a successful transcript change. */
 bool Course::drop(int id)
 {
     int index = findStudent(id);
@@ -148,7 +148,7 @@ bool Course::drop(int id)
     return true;
 }
 
-// Check enrollment before asking the transcript to validate the grade.
+/* Check enrollment before asking the transcript to validate the grade. */
 bool Course::recordGrade(int id, char grade)
 {
     int index = findStudent(id);

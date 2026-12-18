@@ -4,15 +4,19 @@
 
 This is a console application for COMP SCI 330 that manages a small school course registration system for one session. It lets a user add students and instructors, create course sections, enroll and drop students, record or change grades, and view rosters, transcripts, GPAs, people and courses. All data is kept in memory and is cleared when the program exits.
 
-The program is written in standard C++11 and split across separate header and implementation files. It uses classes, inheritance, virtual functions, dynamic memory allocation and a simple function template.
+The program is written in standard C++11 and split across separate header and implementation files. The main menu uses a loop and switch statement. It uses classes, inheritance, virtual functions, dynamic memory allocation and a simple function template.
+
+## Project scope
+
+This repository implements the School Registration System. The team should use a proposal and grading rubric that match this scope and confirm any topic change with the instructor before submission.
 
 ## Team Members and Responsibilities
 
 | Member | Assigned files | Assigned responsibilities | Completed contributions |
 | --- | --- | --- | --- |
 | Preshak Bhattarai | `main.cpp`, `Registration.h`, `Registration.cpp` | Menu-driven application, input validation, registration management, integration and documentation, UML class diagram | Implemented the menu and input checks in `main.cpp`, implemented the `Registration` class, added the UML diagram, README and `.gitignore`, compiled the full project with all team files and ran the console tests |
-| Shahin | `Person.h`, `Person.cpp`, `Student.h`, `Student.cpp`, `Instructor.h`, `Instructor.cpp` | Person base class, shared IDs, student and instructor roles, display formats | Assigned files are provided in the team handoff package and were used for local integration testing; final review, testing and upload are Shahin's responsibility |
-| Dhrut | `Course.h`, `Course.cpp`, `Transcript.h`, `Transcript.cpp` | Course sections, seat limits, enrollment and drops, grade storage and credit-weighted GPA | Assigned files are provided in the team handoff package and were used for local integration testing; final review, testing and upload are Dhrut's responsibility |
+| Shahin | `Person.h`, `Person.cpp`, `Student.h`, `Student.cpp`, `Instructor.h`, `Instructor.cpp` | Person base class, shared IDs, student and instructor roles, display formats | Implemented Person, Student and Instructor; all six assigned files are present in the merged repository. |
+| Dhrut | `Course.h`, `Course.cpp`, `Transcript.h`, `Transcript.cpp` | Course sections, seat limits, enrollment and drops, grade storage and credit-weighted GPA | Implemented Course and Transcript; all four assigned files are present in the merged repository. |
 
 
 ## Features
@@ -48,7 +52,7 @@ The program is written in standard C++11 and split across separate header and im
 
 ## Object-Oriented Programming Concepts
 
-- **Encapsulation:** Each class keeps its data members private and changes them through public member functions such as `setName`, `setMajor`, `enroll`, `drop` and `setGrade`. `Registration` and `Course` also declare their copy constructor and assignment operator private so their owned objects are not copied by accident.
+- **Encapsulation:** Each class keeps its data members private and changes them through public member functions such as `setName`, `setMajor`, `setDepartment`, `enroll`, `drop` and `setGrade`. Course and Registration use controlled operations rather than unrestricted setters for seat counts, IDs or owned pointers. Transcript uses `addCourse`, `dropCourse` and `setGrade` to keep its arrays consistent. All classes provide read access through getters where appropriate. `Registration` and `Course` also declare their copy constructor and assignment operator private so their owned objects are not copied by accident.
 - **Inheritance:** `Student` and `Instructor` publicly inherit from `Person`. Both share the person's ID and name and provide their own versions of `display()`.
 - **Composition:** A `Student` owns a `Transcript` member object. `Registration` also owns the objects it creates with `new` and deletes them in its destructor.
 - **Aggregation:** A `Course` keeps a pointer to its `Instructor` and an array of `Student*` pointers for its roster. It uses those objects but does not own or delete them; `Registration` owns them.
@@ -59,7 +63,7 @@ The program is written in standard C++11 and split across separate header and im
 
 ## File Structure
 
-Planned repository layout when all three members' files are present:
+Repository layout with all three members' files present:
 
 ```
 SchoolRegistration/
@@ -84,7 +88,12 @@ SchoolRegistration/
 
 ## How to Compile and Run
 
-These steps use Visual Studio Code on Windows with MinGW-w64 and `g++` installed.
+These steps use Visual Studio Code on Windows with MinGW-w64 and `g++` installed. On macOS or Linux, open a terminal in the repository folder and use:
+
+```sh
+g++ -std=c++11 -Wall -Wextra *.cpp -o registration
+./registration
+```
 
 1. Install MinGW-w64 and make sure the folder containing `g++.exe` is in the Windows `PATH`. Reopen VS Code after changing `PATH`.
 2. Open the repository folder in VS Code with **File > Open Folder**.

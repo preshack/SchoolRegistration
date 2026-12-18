@@ -6,7 +6,7 @@
 #include <iostream>
 using namespace std;
 
-// Only the first count entries of each array are in use.
+/* Only the first count entries of each array are in use. */
 Registration::Registration() : studentCount(0), instructorCount(0), courseCount(0)
 {
     for (int i = 0; i < 100; i++)
@@ -20,7 +20,7 @@ Registration::Registration() : studentCount(0), instructorCount(0), courseCount(
         people[i] = nullptr;
 }
 
-// The people array owns both kinds of people. Delete each person once.
+/* The people array owns both kinds of people. Delete each person once. */
 Registration::~Registration()
 {
     for (int i = 0; i < courseCount; i++)
@@ -29,13 +29,13 @@ Registration::~Registration()
         delete people[i];
 }
 
-// Return the number of sections.
+/* Return the number of sections. */
 int Registration::getCourseCount() const
 {
     return courseCount;
 }
 
-// Save the same student address in both lists.
+/* Save the same student address in both lists. */
 void Registration::addStudent(const string& name, const string& major)
 {
     if (studentCount == 100 || name.empty() || major.empty())
@@ -50,7 +50,7 @@ void Registration::addStudent(const string& name, const string& major)
     cout << "Student ID: " << student->getID() << endl;
 }
 
-// Save the same instructor address in both lists.
+/* Save the same instructor address in both lists. */
 void Registration::addInstructor(const string& name, const string& department)
 {
     if (instructorCount == 30 || name.empty() || department.empty())
@@ -65,7 +65,7 @@ void Registration::addInstructor(const string& name, const string& department)
     cout << "Instructor ID: " << teacher->getID() << endl;
 }
 
-// Check the section and instructor before allocating a course.
+/* Check the section and instructor before allocating a course. */
 void Registration::addCourse(const string& code, const string& title,
                              int credits, int capacity, int instructorID)
 {
@@ -95,7 +95,7 @@ void Registration::addCourse(const string& code, const string& title,
     }
 }
 
-// Use the same search as the instructor lookup.
+/* Use the same search as the instructor lookup. */
 Student* Registration::findStudent(int id) const
 {
     for (int i = 0; i < studentCount; i++)
@@ -106,7 +106,7 @@ Student* Registration::findStudent(int id) const
     return nullptr;
 }
 
-// Return the section with this code, or a null pointer.
+/* Return the section with this code, or a null pointer. */
 Course* Registration::findCourse(const string& code) const
 {
     for (int i = 0; i < courseCount; i++)
@@ -117,7 +117,7 @@ Course* Registration::findCourse(const string& code) const
     return nullptr;
 }
 
-// Each person's own display function runs through a Person pointer.
+/* Each person's own display function runs through a Person pointer. */
 void Registration::listPeople() const
 {
     if (studentCount + instructorCount == 0)
@@ -126,7 +126,7 @@ void Registration::listPeople() const
         people[i]->display();
 }
 
-// Show each section and its availability.
+/* Show each section and its availability. */
 void Registration::listCourses() const
 {
     cout << "Sections: " << getCourseCount() << endl;

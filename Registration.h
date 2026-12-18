@@ -20,33 +20,33 @@ private:
     int instructorCount;
     int courseCount;
 
-    // Prevent two registries from owning the same objects.
+    /* Prevent two registries from owning the same objects. */
     Registration(const Registration& other);
-    // Prevent ownership from being copied by assignment.
+    /* Prevent ownership from being copied by assignment. */
     Registration& operator=(const Registration& other);
 
 public:
-    // Start an empty registry.
+    /* Start an empty registry. */
     Registration();
-    // Release courses before the people they reference.
+    /* Release courses before the people they reference. */
     ~Registration();
-    // Return the number of sections.
+    /* Return the number of sections. */
     int getCourseCount() const;
-    // Add a student and print the new ID.
+    /* Add a student and print the new ID. */
     void addStudent(const std::string& name, const std::string& major);
-    // Add an instructor and print the new ID.
+    /* Add an instructor and print the new ID. */
     void addInstructor(const std::string& name, const std::string& department);
-    // Create a section if the instructor and section code are valid.
-    // Section codes must already be uppercase (main.cpp does this).
+    /* Create a section if the instructor and section code are valid. */
+    /* Section codes must already be uppercase (main.cpp does this). */
     void addCourse(const std::string& code, const std::string& title,
                    int credits, int capacity, int instructorID);
-    // Look up a student by ID.
+    /* Look up a student by ID. */
     Student* findStudent(int id) const;
-    // Look up a section by its uppercase code.
+    /* Look up a section by its uppercase code. */
     Course* findCourse(const std::string& code) const;
-    // Show all students and instructors through Person pointers.
+    /* Show all students and instructors through Person pointers. */
     void listPeople() const;
-    // Show the current sections.
+    /* Show the current sections. */
     void listCourses() const;
 };
 #endif

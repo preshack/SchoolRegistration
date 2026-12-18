@@ -8,14 +8,14 @@
 #include "Registration.h"
 using namespace std;
 
-// Check a number or a letter against two limits (used with int and char).
+/* Check a number or a letter against two limits (used with int and char). */
 template <class T>
 bool inRange(T value, T low, T high)
 {
     return value >= low && value <= high;
 }
 
-// Read a full line, trimming outer spaces and keeping spaces inside names.
+/* Read a full line, trimming outer spaces and keeping spaces inside names. */
 bool readText(const string& prompt, string& text)
 {
     while (true)
@@ -41,7 +41,7 @@ bool readText(const string& prompt, string& text)
     }
 }
 
-// Check every digit so input such as 2abc cannot select option 2.
+/* Check every digit so input such as 2abc cannot select option 2. */
 bool readNumber(const string& prompt, int low, int high, int& value)
 {
     string text;
@@ -70,7 +70,7 @@ bool readNumber(const string& prompt, int low, int high, int& value)
     return false;
 }
 
-// Keep section codes and grades consistent.
+/* Keep section codes and grades consistent. */
 void makeUpper(string& text)
 {
     for (int i = 0; i < static_cast<int>(text.length()); i++)
@@ -80,7 +80,7 @@ void makeUpper(string& text)
     }
 }
 
-// Display the available actions.
+/* Display the available actions. */
 void menu()
 {
     cout << "\nSchool Course Registration\n"
@@ -92,7 +92,7 @@ void menu()
          << "0. Quit\n";
 }
 
-// Use the same ID sequence for both roles.
+/* Use the same ID sequence for both roles. */
 void addPerson(Registration& school, int choice)
 {
     string name, field;
@@ -108,7 +108,7 @@ void addPerson(Registration& school, int choice)
         school.addInstructor(name, field);
 }
 
-// Gather the section details before changing the registry.
+/* Gather the section details before changing the registry. */
 void createCourse(Registration& school)
 {
     string code, title;
@@ -122,7 +122,7 @@ void createCourse(Registration& school)
     school.addCourse(code, title, credits, capacity, id);
 }
 
-// Look up a student before reading or changing a registration.
+/* Look up a student before reading or changing a registration. */
 Student* selectStudent(Registration& school)
 {
     int id;
@@ -134,7 +134,7 @@ Student* selectStudent(Registration& school)
     return student;
 }
 
-// Handle all actions that start with a section code.
+/* Handle all actions that start with a section code. */
 void courseAction(Registration& school, int choice)
 {
     string code;
@@ -181,7 +181,7 @@ void courseAction(Registration& school, int choice)
     }
 }
 
-// Repeat until the user quits or the input stream closes.
+/* Repeat until the user quits or the input stream closes. */
 int main()
 {
     Registration school;
@@ -191,25 +191,43 @@ int main()
         menu();
         if (!readNumber("Choice: ", 0, 10, choice) || choice == 0)
             break;
-        if (choice == 1 || choice == 2)
-            addPerson(school, choice);
-        else if (choice == 3)
-            createCourse(school);
-        else if (choice <= 7)
-            courseAction(school, choice);
-        else if (choice == 8)
+        switch (choice)
         {
-            Student* student = selectStudent(school);
-            if (student != nullptr)
+            case 1:
+            case 2:
+                addPerson(school, choice);
+                break;
+
+            case 3:
+                createCourse(school);
+                break;
+
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+                courseAction(school, choice);
+                break;
+
+            case 8:
             {
-                student->display();
-                student->getTranscript().display();
+                Student* student = selectStudent(school);
+                if (student != nullptr)
+                {
+                    student->display();
+                    student->getTranscript().display();
+                }
+                break;
             }
+
+            case 9:
+                school.listPeople();
+                break;
+
+            case 10:
+                school.listCourses();
+                break;
         }
-        else if (choice == 9)
-            school.listPeople();
-        else
-            school.listCourses();
     }
     cout << "Session ended." << endl;
     return 0;
