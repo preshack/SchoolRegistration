@@ -14,7 +14,7 @@ The program is written in standard C++11 and split across separate header and im
 | Shahin | `Person.h`, `Person.cpp`, `Student.h`, `Student.cpp`, `Instructor.h`, `Instructor.cpp` | Person base class, shared IDs, student and instructor roles, display formats | Assigned files are provided in the team handoff package and were used for local integration testing; final review, testing and upload are Shahin's responsibility |
 | Dhrut | `Course.h`, `Course.cpp`, `Transcript.h`, `Transcript.cpp` | Course sections, seat limits, enrollment and drops, grade storage and credit-weighted GPA | Assigned files are provided in the team handoff package and were used for local integration testing; final review, testing and upload are Dhrut's responsibility |
 
-Only Preshak's assigned source files and the project documentation are included in this commit. Shahin's and Dhrut's files must be added to the repository before the complete program can be compiled from the repository.
+Only Preshak's assigned source files and the project documentation have been uploaded so far. Shahin's and Dhrut's files must be added to the repository before the complete program can be compiled from the repository.
 
 ## Features
 
