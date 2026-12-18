@@ -1,0 +1,17 @@
+# Compiled files
+*.exe
+*.o
+*.obj
+*.out
+
+# Visual Studio Code and IDE files
+.vscode/
+.idea/
+Debug/
+Release/
+*.pdb
+*.ilk
+*.layout
+*.depend
+*.user
+*.suo
